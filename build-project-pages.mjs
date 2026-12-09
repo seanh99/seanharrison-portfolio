@@ -76,6 +76,8 @@ const UI = {
     previous: 'Previous', next: 'Next', projectIndex: 'Project Index',
     developedAt: 'Developed at', status: 'Status', langLabel: 'ES', langName: 'Español',
     prevImage: 'Previous image', nextImage: 'Next image', independentGroup: 'Independent',
+    viewPlans: 'View plans', plansTitle: 'Floor plans', closePlans: 'Close plans',
+    plansNote: 'Original project plans. Not to scale.',
   },
   es: {
     logo: 'SEAN HARRISON',
@@ -86,6 +88,8 @@ const UI = {
     previous: 'Anterior', next: 'Siguiente', projectIndex: 'Índice de proyectos',
     developedAt: 'Desarrollado en', status: 'Estado', langLabel: 'EN', langName: 'English',
     prevImage: 'Imagen anterior', nextImage: 'Imagen siguiente', independentGroup: 'Independiente',
+    viewPlans: 'Ver planos', plansTitle: 'Plantas', closePlans: 'Cerrar los planos',
+    plansNote: 'Planos originales del proyecto. Sin escala.',
   },
 };
 
@@ -129,6 +133,42 @@ function listImages(project){
         file, num: parseInt(num, 10), description,
         isCarousel: !!flag,
         alt: toAlt(description)
+      };
+    })
+    .sort((a, b) => a.num - b.num);
+}
+
+// ---------------- Planos ----------------
+// Un proyecto tiene planos si existe assets/images/<folder>/plans/ con
+// archivos NN-nombre.jpg. listImages no los ve: readdirSync devuelve la
+// subcarpeta como "plans", sin extensión, e IMG_RE la descarta, así que los
+// planos nunca se cuelan en el carrusel.
+//
+// Las etiquetas van aquí y no en projects.json porque los nombres de planta
+// son los mismos en cualquier proyecto. Un nombre que no esté en la tabla
+// cae a su propia versión legible, en el idioma en que esté escrito.
+const PLAN_LABELS = {
+  'basement':     { en: 'Basement',     es: 'Sótano' },
+  'ground-floor': { en: 'Ground floor', es: 'Planta baja' },
+  'first-floor':  { en: 'First floor',  es: 'Planta primera' },
+  'second-floor': { en: 'Second floor', es: 'Planta segunda' },
+  'third-floor':  { en: 'Third floor',  es: 'Planta tercera' },
+  'roof':         { en: 'Roof',         es: 'Cubierta' },
+  'site':         { en: 'Site plan',    es: 'Plano de situación' },
+};
+
+function listPlans(project){
+  const dir = path.join('assets', 'images', project.folder, 'plans');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter(f => IMG_RE.test(f))
+    .map(file => {
+      const [, num, description] = file.match(IMG_RE);
+      return {
+        file, num: parseInt(num, 10), description,
+        id: `plate-${description}`,
+        labels: PLAN_LABELS[description] || null,
+        alt: toAlt(description),
       };
     })
     .sort((a, b) => a.num - b.num);
@@ -233,6 +273,33 @@ function projectPage(lang, project, prevProject, nextProject){
 
   const descHTML = [description, involvement].filter(Boolean).map(p => `<p>${p}</p>`).join('\n        ');
 
+  // Visor de plantas. Sólo se emite si el proyecto tiene planos; el resto de
+  // las páginas salen exactamente igual que antes.
+  const plans = listPlans(project);
+  const plansTrigger = plans.length
+    ? `
+        <button class="plans-trigger" id="viewPlansBtn" aria-haspopup="dialog" aria-controls="plansOverlay">${t.viewPlans}</button>`
+    : '';
+  const plansOverlay = plans.length ? `
+<div class="plans-overlay" id="plansOverlay" role="dialog" aria-modal="true" aria-label="${title} — ${t.plansTitle}">
+  <div class="plans-inner">
+    <div class="plans-head">
+      <p class="project-title">${title} — ${t.plansTitle}</p>
+      <button class="plans-close" id="plansClose" aria-label="${t.closePlans}">&times;</button>
+    </div>
+    <div class="plans-stage">
+${plans.map((pl, i) => `      <div class="plans-plate${i === 0 ? ' is-active' : ''}" id="${pl.id}"><img src="${imagePrefix}assets/images/${project.folder}/plans/${pl.file}" alt="${title}: ${pl.labels ? pl.labels[lang] : pl.alt}" loading="lazy"></div>`).join(`
+`)}
+    </div>
+    <div class="plans-tabs">
+${plans.map((pl, i) => `      <button${i === 0 ? ' class="is-active"' : ''} data-plate="${pl.id}">${pl.labels ? pl.labels[lang] : pl.alt}</button>`).join(`
+`)}
+    </div>
+    <p class="plans-note">${t.plansNote}</p>
+  </div>
+</div>
+` : '';
+
   const altHref = lang === 'en' ? `../es/projects/${project.slug}.html` : `../../projects/${project.slug}.html`;
 
   return `<!DOCTYPE html>
@@ -267,7 +334,7 @@ ${carouselImgs}
         ${descHTML}
       </div>
       <div class="project-meta-list">
-${metaRows}
+${metaRows}${plansTrigger}
       </div>
     </div>
   </div>
@@ -280,7 +347,7 @@ ${metaRows}
 </main>
 
 ${footer(lang, imagePrefix)}
-
+${plansOverlay}
 <script src="${imagePrefix}main.js"></script>
 </body>
 </html>

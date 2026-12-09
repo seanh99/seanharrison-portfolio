@@ -88,6 +88,7 @@
         <div class="meta-row">Residential</div>
         <div class="meta-row meta-row--split"><span>Developed at</span><span>EFC Holdings</span></div>
         <div class="meta-row">1,580 m²</div>
+        <button class="plans-trigger" id="viewPlansBtn" aria-haspopup="dialog" aria-controls="plansOverlay">View plans</button>
       </div>
     </div>
   </div>
@@ -120,6 +121,28 @@
     <a href="/api/logout" style="opacity:0.8;">Lock portfolio</a>
   </div>
 </footer>
+
+<div class="plans-overlay" id="plansOverlay" role="dialog" aria-modal="true" aria-label="Casa Porreres — Floor plans">
+  <div class="plans-inner">
+    <div class="plans-head">
+      <p class="project-title">Casa Porreres — Floor plans</p>
+      <button class="plans-close" id="plansClose" aria-label="Close plans">&times;</button>
+    </div>
+    <div class="plans-stage">
+      <div class="plans-plate is-active" id="plate-basement"><img src="../assets/images/casa-porreres/plans/01-basement.jpg" alt="Casa Porreres: Basement" loading="lazy"></div>
+      <div class="plans-plate" id="plate-ground-floor"><img src="../assets/images/casa-porreres/plans/02-ground-floor.jpg" alt="Casa Porreres: Ground floor" loading="lazy"></div>
+      <div class="plans-plate" id="plate-first-floor"><img src="../assets/images/casa-porreres/plans/03-first-floor.jpg" alt="Casa Porreres: First floor" loading="lazy"></div>
+      <div class="plans-plate" id="plate-second-floor"><img src="../assets/images/casa-porreres/plans/04-second-floor.jpg" alt="Casa Porreres: Second floor" loading="lazy"></div>
+    </div>
+    <div class="plans-tabs">
+      <button class="is-active" data-plate="plate-basement">Basement</button>
+      <button data-plate="plate-ground-floor">Ground floor</button>
+      <button data-plate="plate-first-floor">First floor</button>
+      <button data-plate="plate-second-floor">Second floor</button>
+    </div>
+    <p class="plans-note">Original project plans. Not to scale.</p>
+  </div>
+</div>
 
 <script src="../main.js"></script>
 </body>

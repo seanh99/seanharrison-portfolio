@@ -88,6 +88,7 @@
         <div class="meta-row">Residencial</div>
         <div class="meta-row meta-row--split"><span>Desarrollado en</span><span>EFC Holdings</span></div>
         <div class="meta-row">1,580 m²</div>
+        <button class="plans-trigger" id="viewPlansBtn" aria-haspopup="dialog" aria-controls="plansOverlay">Ver planos</button>
       </div>
     </div>
   </div>
@@ -120,6 +121,28 @@
     <a href="/api/logout" style="opacity:0.8;">Bloquear portfolio</a>
   </div>
 </footer>
+
+<div class="plans-overlay" id="plansOverlay" role="dialog" aria-modal="true" aria-label="Casa Porreres — Plantas">
+  <div class="plans-inner">
+    <div class="plans-head">
+      <p class="project-title">Casa Porreres — Plantas</p>
+      <button class="plans-close" id="plansClose" aria-label="Cerrar los planos">&times;</button>
+    </div>
+    <div class="plans-stage">
+      <div class="plans-plate is-active" id="plate-basement"><img src="../../assets/images/casa-porreres/plans/01-basement.jpg" alt="Casa Porreres: Sótano" loading="lazy"></div>
+      <div class="plans-plate" id="plate-ground-floor"><img src="../../assets/images/casa-porreres/plans/02-ground-floor.jpg" alt="Casa Porreres: Planta baja" loading="lazy"></div>
+      <div class="plans-plate" id="plate-first-floor"><img src="../../assets/images/casa-porreres/plans/03-first-floor.jpg" alt="Casa Porreres: Planta primera" loading="lazy"></div>
+      <div class="plans-plate" id="plate-second-floor"><img src="../../assets/images/casa-porreres/plans/04-second-floor.jpg" alt="Casa Porreres: Planta segunda" loading="lazy"></div>
+    </div>
+    <div class="plans-tabs">
+      <button class="is-active" data-plate="plate-basement">Sótano</button>
+      <button data-plate="plate-ground-floor">Planta baja</button>
+      <button data-plate="plate-first-floor">Planta primera</button>
+      <button data-plate="plate-second-floor">Planta segunda</button>
+    </div>
+    <p class="plans-note">Planos originales del proyecto. Sin escala.</p>
+  </div>
+</div>
 
 <script src="../../main.js"></script>
 </body>

@@ -407,14 +407,40 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
   border-bottom:1px solid rgba(29,29,27,0.12); padding-bottom:1.2rem; margin-bottom:3rem;
 }
 .plans-close{ font-size:1.6rem; line-height:1; }
-.plans-stage{ position:relative; min-height:52vh; }
-.plans-plate{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; }
+/* Las plantas eran SVG dibujados a mano y ahora son imágenes del proyecto,
+   de alturas distintas. Por eso la plancha ya no va posicionada en absoluto
+   sobre un escenario de altura fija: es la propia imagen la que marca el
+   alto, y al cambiar de pestaña la página se ajusta sola. */
+.plans-stage{ position:relative; }
+.plans-plate{ display:none; align-items:center; justify-content:center; }
 .plans-plate.is-active{ display:flex; }
 .plans-plate svg{ width:100%; max-width:920px; height:auto; }
+/* El plano se acota también por altura: a ancho completo, una planta alta
+   empujaba las pestañas fuera de la ventana y el visor se abría sin que se
+   viera con qué cambiar de planta. Con width:auto manda el lado que antes
+   llegue al límite, así que uno apaisado escala por ancho y uno vertical
+   por alto. El resto se descuenta: cabecera, pestañas y la nota del pie. */
+.plans-plate img{
+  width:auto; height:auto;
+  max-width:min(920px, 100%);
+  max-height:calc(100vh - 320px);
+}
 .plate-line{ stroke:var(--charcoal); stroke-width:1; fill:none; opacity:0.7; vector-effect:non-scaling-stroke; }
 .plans-tabs{ display:flex; gap:2rem; justify-content:center; margin-top:3rem; }
 .plans-tabs button{ font-size:0.8rem; letter-spacing:0.1em; opacity:0.45; padding-bottom:6px; border-bottom:1px solid transparent; }
 .plans-tabs button.is-active{ opacity:1; border-color:var(--clay); }
+.plans-note{ margin-top:2rem; text-align:center; font-size:0.78rem; letter-spacing:0.06em; color:var(--clay-deep); }
+
+/* Entrada al visor, al pie de la ficha del proyecto: una acción, no un dato
+   más de la lista, así que lleva su propio filete y algo más de peso. */
+.plans-trigger{
+  display:block; width:fit-content; margin-top:1.6rem; padding-bottom:5px;
+  font-size:0.82rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--charcoal); border-bottom:1px solid var(--charcoal);
+  transition:color .3s ease, border-color .3s ease;
+}
+.plans-trigger::after{ content:" ↗"; }
+.plans-trigger:hover{ color:var(--clay-deep); border-bottom-color:var(--clay-deep); }
 
 /* ---------------- Profile page ---------------- */
 /* One shared reading measure for every text column on this page, so the
